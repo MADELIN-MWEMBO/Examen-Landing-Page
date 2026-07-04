@@ -1,0 +1,154 @@
+/* ==========================================================================
+   1. VARIABLES & STYLES GLOBAUX
+   ========================================================================== */
+:root {
+    --primary-color: #243E56;   /* Bleu sombre */
+    --accent-color: #008080;    /* Teal Flask */
+    --cta-color: #D9534F;       /* Rouge Crimson pour le bouton d'action */
+    --bg-light: #F8F9FA;        /* Fond très clair */
+    --text-dark: #2B2D42;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   2. BARRE DE NAVIGATION (Flexbox Horizontal)
+   ========================================================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between; /* Écarte le logo des liens */
+    align-items: center;
+    padding: 20px 80px;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    margin-left: 20px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--accent-color);
+}
+
+/* ==========================================================================
+   3. ZONE HERO (Mise en page 2 colonnes)
+   ========================================================================== */
+.hero-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 60px 80px;
+    max-width: 1200px;
+    margin: 0 auto; /* Centre le bloc entier sur les très grands écrans */
+}
+
+.hero-text {
+    width: 50%; /* Prend la moitié de l'espace */
+}
+
+.hero-text h1 {
+    font-size: 42px;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.hero-text h2 {
+    font-size: 18px;
+    color: #6C757D;
+    font-weight: normal;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* Le bouton d'action principal */
+.btn-cta {
+    display: inline-block;
+    text-decoration: none;
+    background-color: var(--cta-color);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(217, 83, 79, 0.2);
+    transition: all 0.3s ease; /* Animation fluide */
+}
+
+.btn-cta:hover {
+    background-color: #C9302C; /* Rouge plus sombre au survol */
+    transform: translateY(-2px); /* Légère impulsion vers le haut */
+    box-shadow: 0 6px 12px rgba(217, 83, 79, 0.3);
+}
+
+/* Colonne droite : Le faux visuel produit */
+.hero-visual {
+    width: 40%;
+    display: flex;
+    justify-content: center;
+}
+
+.product-mockup {
+    width: 300px;
+    height: 400px;
+    background-color: var(--primary-color);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* ==========================================================================
+   4. RESPONSIVE DESIGN (Smartphone / Tablette)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 20px; /* On réduit l'espace de la barre de navigation */
+    }
+
+    .hero-container {
+        flex-direction: column; /* Empilement vertical obligatoire */
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    .hero-text {
+        width: 100%; /* Prend toute la largeur disponible */
+        margin-bottom: 40px; /* Crée de l'espace au-dessus du visuel */
+    }
+
+    .hero-text h1 {
+        font-size: 32px; /* Texte légèrement plus petit sur mobile */
+    }
+
+    .hero-visual {
+        width: 100%;
+    }
+    
+    .product-mockup {
+        width: 100%; /* S'adapte à la largeur du smartphone */
+        max-width: 300px;
+        height: 250px; /* Moins haut sur mobile pour ne pas forcer le scroll */
+    }
+}
